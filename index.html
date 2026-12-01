@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10121a">
+  <meta name="description" content="FOCUS - Temporizador de concentração com a técnica Pomodoro.">
+
+  <title>FOCUS | Concentração e Produtividade</title>
+
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+
+<body>
+  <div class="app">
+
+    <header class="header">
+      <a href="#" class="logo" aria-label="FOCUS - Página inicial">
+        <span class="logo-icon" aria-hidden="true">
+          <span></span>
+        </span>
+        <span>FOCUS</span>
+      </a>
+
+      <button
+        class="theme-button"
+        id="theme-button"
+        type="button"
+        aria-label="Ativar tema claro"
+        title="Alternar tema"
+      >
+        <span id="theme-icon" aria-hidden="true">☀</span>
+      </button>
+    </header>
+
+    <main class="main">
+
+      <section class="intro">
+        <span class="eyebrow">ORGANIZE SEU TEMPO</span>
+        <h1>Encontre seu foco.</h1>
+        <p>
+          Concentre-se no presente. Uma sessão de cada vez.
+        </p>
+      </section>
+
+      <section class="timer-card" aria-label="Temporizador Pomodoro">
+
+        <div class="mode-selector" aria-label="Modalidades do temporizador">
+          <button
+            class="mode-button active"
+            type="button"
+            data-mode="focus"
+            aria-pressed="true"
+          >
+            Foco
+          </button>
+
+          <button
+            class="mode-button"
+            type="button"
+            data-mode="short"
+            aria-pressed="false"
+          >
+            Pausa curta
+          </button>
+
+          <button
+            class="mode-button"
+            type="button"
+            data-mode="long"
+            aria-pressed="false"
+          >
+            Pausa longa
+          </button>
+        </div>
+
+        <div class="timer-area">
+
+          <div
+            class="timer-circle"
+            id="timer-circle"
+            role="timer"
+            aria-label="Tempo restante: 25 minutos"
+          >
+            <div class="timer-inner">
+              <span class="timer-label" id="timer-label">
+                TEMPO DE FOCO
+              </span>
+
+              <span class="timer-display" id="timer-display">
+                25:00
+              </span>
+
+              <span class="timer-status" id="timer-status">
+                Pronto para começar
+              </span>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="timer-controls">
+          <button
+            class="start-button"
+            id="start-button"
+            type="button"
+          >
+            Iniciar
+          </button>
+
+          <button
+            class="control-button"
+            id="pause-button"
+            type="button"
+            disabled
+          >
+            Pausar
+          </button>
+
+          <button
+            class="reset-button"
+            id="reset-button"
+            type="button"
+            aria-label="Reiniciar temporizador"
+            title="Reiniciar"
+          >
+            ↻
+          </button>
+        </div>
+
+        <p class="completion-message" id="completion-message" role="status" aria-live="polite"></p>
+
+      </section>
+
+      <section class="sessions-card">
+
+        <div class="sessions-heading">
+          <div>
+            <span class="section-label">SEU PROGRESSO</span>
+            <h2>Sessões de foco</h2>
+          </div>
+
+          <div class="session-count">
+            <strong id="session-count">0</strong>
+            <span>concluídas</span>
+          </div>
+        </div>
+
+        <div class="cycle-progress">
+          <div class="cycle-info">
+            <span>Progresso do ciclo</span>
+            <span id="cycle-label">0 de 4 sessões</span>
+          </div>
+
+          <div
+            class="progress-track"
+            role="progressbar"
+            id="cycle-progress"
+            aria-label="Progresso do ciclo Pomodoro"
+            aria-valuemin="0"
+            aria-valuemax="4"
+            aria-valuenow="0"
+          >
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="cycle-indicators" id="cycle-indicators" aria-hidden="true">
+          <span class="cycle-dot"></span>
+          <span class="cycle-dot"></span>
+          <span class="cycle-dot"></span>
+          <span class="cycle-dot"></span>
+        </div>
+
+      </section>
+
+      <section class="tip">
+        <span class="tip-icon" aria-hidden="true">✦</span>
+        <p>
+          <strong>Uma dica:</strong>
+          durante o foco, evite distrações e dedique sua atenção
+          a uma única atividade.
+        </p>
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      <p>FOCUS © 2026</p>
+      <span>Seu tempo. Sua concentração.</span>
+    </footer>
+
+  </div>
+</body>
+</html>
