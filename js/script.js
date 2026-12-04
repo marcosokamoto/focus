@@ -4,6 +4,10 @@
    Funcionamento principal
 ======================================== */
 
+"use strict";
+
+/* Elementos */
+
 const timerDisplay = document.getElementById("timer-display");
 const timerLabel = document.getElementById("timer-label");
 const timerStatus = document.getElementById("timer-status");
@@ -275,8 +279,8 @@ function finishTimer() {
 
 /* Alternância de tema */
 
-function toggleTheme() {
-  const isLight = document.body.classList.toggle("light-theme");
+function setTheme(isLight) {
+  document.body.classList.toggle("light-theme", isLight);
 
   themeIcon.textContent = isLight ? "☾" : "☀";
 
@@ -284,6 +288,24 @@ function toggleTheme() {
     "aria-label",
     isLight ? "Ativar tema escuro" : "Ativar tema claro"
   );
+
+  themeButton.setAttribute(
+    "aria-pressed",
+    String(isLight)
+  );
+
+  document
+    .querySelector('meta[name="theme-color"]')
+    .setAttribute(
+      "content",
+      isLight ? "#f5f7f8" : "#0b1014"
+    );
+}
+
+function toggleTheme() {
+  const isLight = !document.body.classList.contains("light-theme");
+
+  setTheme(isLight);
 }
 
 /* Eventos */
@@ -300,6 +322,8 @@ modeButtons.forEach(button => {
 });
 
 /* Inicialização */
+
+setTheme(false);
 
 updateTimer();
 updateControls();
