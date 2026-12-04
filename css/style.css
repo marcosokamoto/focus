@@ -2,6 +2,7 @@
 /* ========================================
    FOCUS 1.0
    Estilos principais
+   Identidade visual DEVLAB
 ======================================== */
 
 /* Variáveis */
@@ -9,23 +10,29 @@
 :root {
   color-scheme: dark;
 
-  --background: #10121a;
-  --surface: #181b26;
-  --surface-secondary: #202432;
-  --border: #2b3040;
+  --background: #0b1014;
+  --surface: #111a20;
+  --surface-secondary: #17232b;
+  --surface-hover: #1d2b34;
+  --border: #2a3942;
+  --border-strong: #40535d;
 
-  --primary: #a78bfa;
-  --primary-hover: #9270ed;
-  --primary-soft: rgba(167, 139, 250, 0.12);
+  --primary: #65d6c4;
+  --primary-hover: #8ae4d6;
+  --primary-soft: rgba(101, 214, 196, 0.12);
 
-  --text: #f1f0f7;
-  --text-secondary: #a3a5b5;
-  --text-muted: #74788a;
+  --button-bg: #32b8a5;
+  --button-hover: #65d6c4;
+  --button-text: #071411;
+
+  --text: #f1f5f7;
+  --text-secondary: #c0cbd1;
+  --text-muted: #9aaab3;
 
   --success: #65d6a0;
   --warning: #f4c66a;
 
-  --circle-background: #29243b;
+  --circle-background: #1d3435;
 
   --radius: 16px;
   --transition: 0.2s ease;
@@ -36,23 +43,29 @@
 body.light-theme {
   color-scheme: light;
 
-  --background: #f5f3fa;
+  --background: #f5f7f8;
   --surface: #ffffff;
-  --surface-secondary: #f0edf7;
-  --border: #e5dfef;
+  --surface-secondary: #f5f7f8;
+  --surface-hover: #e7efef;
+  --border: #d5dfe2;
+  --border-strong: #b9c9ce;
 
-  --primary: #7041b8;
-  --primary-hover: #6033a5;
-  --primary-soft: rgba(112, 65, 184, 0.10);
+  --primary: #087f70;
+  --primary-hover: #066b5e;
+  --primary-soft: rgba(8, 127, 112, 0.09);
 
-  --text: #252033;
-  --text-secondary: #625b70;
-  --text-muted: #898296;
+  --button-bg: #087f70;
+  --button-hover: #066b5e;
+  --button-text: #ffffff;
 
-  --success: #21865b;
+  --text: #182329;
+  --text-secondary: #394950;
+  --text-muted: #52646d;
+
+  --success: #16875b;
   --warning: #a87519;
 
-  --circle-background: #e9e1f3;
+  --circle-background: #dcebe8;
 }
 
 /* Configuração geral */
@@ -152,11 +165,16 @@ button:disabled {
   color: var(--text);
   font-size: 19px;
   cursor: pointer;
-  transition: var(--transition);
+  transition:
+    background var(--transition),
+    border-color var(--transition),
+    transform var(--transition);
 }
 
 .theme-button:hover {
-  background: var(--surface-secondary);
+  background: var(--surface-hover);
+  border-color: var(--primary);
+  transform: translateY(-2px);
 }
 
 /* Conteúdo principal */
@@ -225,7 +243,10 @@ button:disabled {
   color: var(--text-secondary);
   font-size: 12px;
   cursor: pointer;
-  transition: var(--transition);
+  transition:
+    background var(--transition),
+    color var(--transition),
+    border-color var(--transition);
 }
 
 .mode-button:hover {
@@ -315,21 +336,26 @@ button:disabled {
   min-height: 46px;
   border-radius: 10px;
   cursor: pointer;
-  transition: var(--transition);
+  transition:
+    background var(--transition),
+    border-color var(--transition),
+    color var(--transition),
+    transform var(--transition);
 }
 
 .start-button {
   min-width: 125px;
   padding: 0 24px;
-  border: 1px solid var(--primary);
-  background: var(--primary);
-  color: #ffffff;
+  border: 1px solid var(--button-bg);
+  background: var(--button-bg);
+  color: var(--button-text);
   font-weight: 700;
 }
 
 .start-button:hover:not(:disabled) {
-  background: var(--primary-hover);
-  border-color: var(--primary-hover);
+  background: var(--button-hover);
+  border-color: var(--button-hover);
+  transform: translateY(-1px);
 }
 
 .control-button {
@@ -343,6 +369,7 @@ button:disabled {
 .control-button:hover:not(:disabled),
 .reset-button:hover {
   border-color: var(--primary);
+  background: var(--surface-hover);
 }
 
 .reset-button {
@@ -351,6 +378,17 @@ button:disabled {
   background: var(--surface-secondary);
   color: var(--text);
   font-size: 23px;
+}
+
+.reset-button:hover {
+  color: var(--primary);
+  transform: translateY(-1px);
+}
+
+.start-button:active:not(:disabled),
+.control-button:active:not(:disabled),
+.reset-button:active {
+  transform: translateY(0);
 }
 
 /* Mensagem de conclusão */
